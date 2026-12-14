@@ -71,16 +71,16 @@ export default function App() {
     heroSubtitle: "Hayatın getirdiği zorlukları güvenli ve yargısız bir alanda birlikte ele alıyoruz. Bilimsel temelli modern terapi yöntemleriyle kendinizi yeniden keşfedin.",
     heroImage: heroBgImg,
     profileImage: profileImg,
-    aboutTitle: "Uzm. Klinik Psikolog M. Kutluhan Yalçın",
+    aboutTitle: "Uzm. Klinik Psikolog Kutluhan Yalçın",
     aboutBio1: "Lisans ve yüksek lisans eğitimlerimi klinik psikoloji üzerine tamamladıktan sonra, uzun yıllardır bireylerin zihinsel sağlık ve içsel denge yolculuklarında profesyonel destek vermekteyim.",
-    aboutBio2: "Çalışmalarımda Kabul ve Kararlılık Terapisi (ACT), Bilişsel Davranışçı Terapi (BDT) ve EMDR yaklaşımlarını eklektik bir çerçevede uyguluyorum.",
-    phone: "+90 (555) 000 00 00",
-    email: "info@mkutlahanyalcin.com",
-    address: "Caferağa Mah. Moda Cad. No: 120, Kadıköy / İstanbul"
+    aboutBio2: "Çalışmalarımda Bilişsel Davranışçı Terapi, İçsel Aile Sistemleri Terapisi ve Hipnoterapi yaklaşımlarını eklektik bir çerçevede uygulayarak güvenli bir terapi alanı sunuyorum.",
+    phone: "",
+    email: "klinikpsikolog.kutluhanyalcin@gmail.com",
+    address: "Ankara"
   };
 
   const [siteContent, setSiteContent] = useState(() => {
-    const saved = localStorage.getItem('mky_site_content');
+    const saved = localStorage.getItem('mky_site_content_v2');
     return saved ? JSON.parse(saved) : defaultContent;
   });
 
@@ -112,7 +112,7 @@ export default function App() {
 
   // Persistence Effects
   useEffect(() => {
-    localStorage.setItem('mky_site_content', JSON.stringify(siteContent));
+    localStorage.setItem('mky_site_content_v2', JSON.stringify(siteContent));
   }, [siteContent]);
 
   useEffect(() => {
@@ -229,18 +229,8 @@ export default function App() {
       <header className="glass-heavy" style={{ position: 'fixed', top: 0, width: '100%', zIndex: 1000, borderBottom: '1px solid var(--border-color)' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '80px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ 
-              backgroundColor: 'var(--accent-burgundy)', 
-              color: '#fff', 
-              padding: '8px 12px', 
-              borderRadius: '8px', 
-              fontFamily: 'Outfit', 
-              fontWeight: '700',
-              fontSize: '1.2rem',
-              letterSpacing: '1px'
-            }}>MKY</span>
             <div>
-              <h1 className="brand-title" style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0, lineHeight: 1.2 }}>M. Kutluhan Yalçın</h1>
+              <h1 className="brand-title" style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0, lineHeight: 1.2 }}>Kutluhan Yalçın</h1>
               <p style={{ fontSize: '0.75rem', color: 'var(--accent-gold)', margin: 0, fontWeight: 500, letterSpacing: '0.5px' }}>KLİNİK PSİKOLOG</p>
             </div>
           </div>
@@ -315,7 +305,7 @@ export default function App() {
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '50px', background: 'rgba(45, 106, 79, 0.12)', color: 'var(--accent-burgundy)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '20px' }}>
                 <Sparkles size={14} />
-                <span>Kabul ve Kararlılık Odaklı Psikoterapi</span>
+                <span>Bilişsel Davranışçı Terapi Odaklı Psikoterapi</span>
               </div>
               <h2 style={{ fontSize: '3rem', lineHeight: '1.2', color: 'var(--text-primary)', marginBottom: '24px', fontWeight: 700 }}>
                 Zihinsel Esneklik ve <br />
@@ -339,13 +329,13 @@ export default function App() {
               <div className="glass card" style={{ maxWidth: '420px', padding: '16px', border: '1px solid var(--border-color)', borderRadius: '24px' }}>
                 <img 
                   src={profileImg} 
-                  alt="Uzm. Kln. Psk. M. Kutluhan Yalçın" 
+                  alt="Uzm. Kln. Psk. Kutluhan Yalçın" 
                   style={{ width: '100%', height: '360px', objectFit: 'cover', borderRadius: '18px' }} 
                 />
                 <div style={{ padding: '16px 8px 8px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0 }}>Uzm. Kln. Psk. M. Kutluhan Yalçın</h3>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>Klinik Psikolog & Terapi Uzmanı</p>
+                    <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0 }}>Uzm. Kln. Psk. Kutluhan Yalçın</h3>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>Klinik Psikolog</p>
                   </div>
                   <span style={{ padding: '6px 12px', borderRadius: '50px', background: 'rgba(45, 106, 79, 0.12)', color: 'var(--accent-burgundy)', fontSize: '0.75rem', fontWeight: 600 }}>
                     Aktif Danışan Kabulü
@@ -622,19 +612,24 @@ export default function App() {
             </div>
 
             <div>
-              <h2 className="section-title" style={{ textAlign: 'left', margin: '0 0 24px 0' }}>Uzm. Klinik Psikolog M. Kutluhan Yalçın</h2>
+              <h2 className="section-title" style={{ textAlign: 'left', margin: '0 0 24px 0' }}>{siteContent.aboutTitle}</h2>
               <p style={{ color: 'var(--text-primary)', marginBottom: '16px', fontSize: '1.05rem' }}>
-                Lisans ve yüksek lisans eğitimlerimi klinik psikoloji üzerine tamamladıktan sonra, uzun yıllardır bireylerin zihinsel sağlık ve içsel denge yolculuklarında profesyonel destek vermekteyim.
+                {siteContent.aboutBio1}
               </p>
               <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>
-                Çalışmalarımda Kabul ve Kararlılık Terapisi (ACT), Bilişsel Davranışçı Terapi (BDT) ve EMDR yaklaşımlarını eklektik bir çerçevede uygulayarak güvenli bir terapi alanı sunuyorum.
+                {siteContent.aboutBio2}
               </p>
 
-              <h4 style={{ marginBottom: '12px' }}>Eğitim ve Sertifikalar</h4>
+              <h4 style={{ marginBottom: '12px' }}>Eğitim</h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '20px' }}>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Başkent Üniversitesi – Psikoloji (Lisans)</div>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Groningen Üniversitesi – Klinik Psikoloji (Yüksek Lisans)</div>
+              </div>
+
+              <h4 style={{ marginBottom: '12px' }}>Sertifikalar</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem', color: 'var(--text-primary)' }}>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Klinik Psikoloji Yüksek Lisansı</div>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> EMDR I. & II. Düzey Eğitimi</div>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Kabul ve Kararlılık Terapisi Süpervizyonu</div>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Bilişsel Davranışçı Terapi</div>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> İçsel Aile Sistemleri Terapisi</div>
               </div>
             </div>
           </div>
@@ -770,7 +765,7 @@ export default function App() {
                     rows="3"
                     placeholder="Kısa mesajınız..."
                     value={contactData.message}
-                    onChange={(e) => setContactData({ ...contactData, message: e.target.message })}
+                    onChange={(e) => setContactData({ ...contactData, message: e.target.value })}
                     style={{ padding: '12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)', outline: 'none' }}
                   />
                   <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }}>
@@ -780,9 +775,11 @@ export default function App() {
               )}
 
               <div style={{ marginTop: '24px', borderTop: '1px solid var(--border-color)', paddingTop: '20px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Phone size={14} style={{ color: 'var(--accent-gold)' }} /> +90 (555) 000 00 00</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Mail size={14} style={{ color: 'var(--accent-gold)' }} /> info@mkutlahanyalcin.com</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><MapPin size={14} style={{ color: 'var(--accent-gold)' }} /> Caferağa Mah. Moda Cad. No: 120, Kadıköy / İstanbul</div>
+                {siteContent.phone && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Phone size={14} style={{ color: 'var(--accent-gold)' }} /> {siteContent.phone}</div>
+                )}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Mail size={14} style={{ color: 'var(--accent-gold)' }} /> {siteContent.email}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><MapPin size={14} style={{ color: 'var(--accent-gold)' }} /> {siteContent.address}</div>
               </div>
             </div>
           </div>
@@ -792,7 +789,7 @@ export default function App() {
       {/* FOOTER */}
       <footer style={{ background: 'var(--bg-primary)', borderTop: '1px solid var(--border-color)', padding: '40px 0', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
         <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-          <span>© {new Date().getFullYear()} Uzm. Kln. Psk. M. Kutluhan Yalçın. Tüm hakları saklıdır.</span>
+          <span>© {new Date().getFullYear()} Uzm. Kln. Psk. Kutluhan Yalçın. Tüm hakları saklıdır.</span>
           <button 
             onClick={() => setShowAdminModal(true)}
             style={{ background: 'none', border: 'none', color: 'var(--accent-gold)', cursor: 'pointer', fontSize: '0.8rem', textDecoration: 'underline' }}
