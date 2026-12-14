@@ -63,17 +63,41 @@ export default function App() {
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [adminPassword, setAdminPassword] = useState('');
   const [adminError, setAdminError] = useState('');
-  const [adminTab, setAdminTab] = useState('weekly'); // weekly, content, appointments
+  const [adminTab, setAdminTab] = useState('content'); // content, services, faqs, weekly, appointments
 
   // Editable Site Content State
   const defaultContent = {
+    heroBadge: "Bilişsel Davranışçı Terapi Odaklı Psikoterapi",
     heroTitle: "Zihinsel Esneklik ve İçsel Huzura Doğru",
     heroSubtitle: "Hayatın getirdiği zorlukları güvenli ve yargısız bir alanda birlikte ele alıyoruz. Bilimsel temelli modern terapi yöntemleriyle kendinizi yeniden keşfedin.",
     heroImage: heroBgImg,
     profileImage: profileImg,
+    profileName: "Uzm. Kln. Psk. Kutluhan Yalçın",
+    profileRole: "Klinik Psikolog",
+    profileStatus: "Aktif Danışan Kabulü",
     aboutTitle: "Uzm. Klinik Psikolog Kutluhan Yalçın",
     aboutBio1: "Lisans ve yüksek lisans eğitimlerimi klinik psikoloji üzerine tamamladıktan sonra, uzun yıllardır bireylerin zihinsel sağlık ve içsel denge yolculuklarında profesyonel destek vermekteyim.",
     aboutBio2: "Çalışmalarımda Bilişsel Davranışçı Terapi, İçsel Aile Sistemleri Terapisi ve Hipnoterapi yaklaşımlarını eklektik bir çerçevede uygulayarak güvenli bir terapi alanı sunuyorum.",
+    educations: [
+      "Başkent Üniversitesi – Psikoloji (Lisans)",
+      "Groningen Üniversitesi – Klinik Psikoloji (Yüksek Lisans)"
+    ],
+    certificates: [
+      "Bilişsel Davranışçı Terapi",
+      "İçsel Aile Sistemleri Terapisi"
+    ],
+    servicesTitle: "Hizmetlerimiz",
+    servicesSubtitle: "Bilimsel temelli ve kişiye özel yapılandırılan psikoterapi süreçleri.",
+    services: [
+      { title: "Bireysel Psikoterapi", desc: "Depresyon, kaygı bozuklukları, travma ve günlük yaşam stresleriyle başa çıkmanız için kişiye özel terapi seansları." },
+      { title: "Online Terapi", desc: "Dünyanın her yerinden, güvenli dijital platformlar üzerinden seans alma imkanı ile sınırları ortadan kaldıran terapi seçeneği." },
+      { title: "Çift & Aile Danışmanlığı", desc: "İlişkilerde iletişim sorunları, çatışmalar ve uyum zorluklarını çözmeye yönelik çift odaklı destek." }
+    ],
+    faqs: [
+      { q: "Seanslar ne kadar sürüyor?", a: "Standart bireysel psikoterapi seansları 45 ila 50 dakika arasında sürmektedir." },
+      { q: "Seans sıklığı nasıl belirlenir?", a: "Genellikle başlangıçta haftada 1 seans olarak planlanır. İlerleme durumuna göre 15 günde bire geçiş yapılabilir." },
+      { q: "Online terapi yüz yüze terapi kadar etkili midir?", a: "Yapılan bilimsel çalışmalar, online terapinin birçok danışan grubu için en az yüz yüze seanslar kadar verimli olduğunu göstermektedir." }
+    ],
     phone: "",
     email: "klinikpsikolog.kutluhanyalcin@gmail.com",
     address: "Ankara"
@@ -81,7 +105,7 @@ export default function App() {
 
   const [siteContent, setSiteContent] = useState(() => {
     const saved = localStorage.getItem('mky_site_content_v2');
-    return saved ? JSON.parse(saved) : defaultContent;
+    return saved ? { ...defaultContent, ...JSON.parse(saved) } : defaultContent;
   });
 
   // HAFTANIN ÖNERİLERİ STATE
@@ -305,14 +329,13 @@ export default function App() {
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '50px', background: 'rgba(45, 106, 79, 0.12)', color: 'var(--accent-burgundy)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '20px' }}>
                 <Sparkles size={14} />
-                <span>Bilişsel Davranışçı Terapi Odaklı Psikoterapi</span>
+                <span>{siteContent.heroBadge}</span>
               </div>
               <h2 style={{ fontSize: '3rem', lineHeight: '1.2', color: 'var(--text-primary)', marginBottom: '24px', fontWeight: 700 }}>
-                Zihinsel Esneklik ve <br />
-                <span style={{ color: 'var(--accent-burgundy)' }}>İçsel Huzura</span> Doğru
+                {siteContent.heroTitle}
               </h2>
               <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', marginBottom: '32px', maxWidth: '540px' }}>
-                Hayatın getirdiği zorlukları güvenli ve yargısız bir alanda birlikte ele alıyoruz. Bilimsel temelli modern terapi yöntemleriyle kendinizi yeniden keşfedin.
+                {siteContent.heroSubtitle}
               </p>
               <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
                 <a href="#iletisim" className="btn btn-primary">
@@ -329,16 +352,16 @@ export default function App() {
               <div className="glass card" style={{ maxWidth: '420px', padding: '16px', border: '1px solid var(--border-color)', borderRadius: '24px' }}>
                 <img 
                   src={profileImg} 
-                  alt="Uzm. Kln. Psk. Kutluhan Yalçın" 
+                  alt={siteContent.profileName} 
                   style={{ width: '100%', height: '360px', objectFit: 'cover', borderRadius: '18px' }} 
                 />
                 <div style={{ padding: '16px 8px 8px 8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0 }}>Uzm. Kln. Psk. Kutluhan Yalçın</h3>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>Klinik Psikolog</p>
+                    <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0 }}>{siteContent.profileName}</h3>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>{siteContent.profileRole}</p>
                   </div>
                   <span style={{ padding: '6px 12px', borderRadius: '50px', background: 'rgba(45, 106, 79, 0.12)', color: 'var(--accent-burgundy)', fontSize: '0.75rem', fontWeight: 600 }}>
-                    Aktif Danışan Kabulü
+                    {siteContent.profileStatus}
                   </span>
                 </div>
               </div>
@@ -622,14 +645,16 @@ export default function App() {
 
               <h4 style={{ marginBottom: '12px' }}>Eğitim</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '20px' }}>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Başkent Üniversitesi – Psikoloji (Lisans)</div>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Groningen Üniversitesi – Klinik Psikoloji (Yüksek Lisans)</div>
+                {siteContent.educations.map((edu, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> {edu}</div>
+                ))}
               </div>
 
               <h4 style={{ marginBottom: '12px' }}>Sertifikalar</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem', color: 'var(--text-primary)' }}>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> Bilişsel Davranışçı Terapi</div>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> İçsel Aile Sistemleri Terapisi</div>
+                {siteContent.certificates.map((cert, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><BookOpen size={16} style={{ color: 'var(--accent-gold)' }} /> {cert}</div>
+                ))}
               </div>
             </div>
           </div>
@@ -639,15 +664,11 @@ export default function App() {
       {/* HİZMETLER */}
       <section id="hizmetler" style={{ padding: '100px 0', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)' }}>
         <div className="container">
-          <h2 className="section-title">Hizmetlerimiz</h2>
-          <p className="section-subtitle">Bilimsel temelli ve kişiye özel yapılandırılan psikoterapi süreçleri.</p>
+          <h2 className="section-title">{siteContent.servicesTitle}</h2>
+          <p className="section-subtitle">{siteContent.servicesSubtitle}</p>
 
           <div className="grid-3">
-            {[
-              { title: "Bireysel Psikoterapi", desc: "Depresyon, kaygı bozuklukları, travma ve günlük yaşam stresleriyle başa çıkmanız için kişiye özel terapi seansları." },
-              { title: "Online Terapi", desc: "Dünyanın her yerinden, güvenli dijital platformlar üzerinden seans alma imkanı ile sınırları ortadan kaldıran terapi seçeneği." },
-              { title: "Çift & Aile Danışmanlığı", desc: "İlişkilerde iletişim sorunları, çatışmalar ve uyum zorluklarını çözmeye yönelik çift odaklı destek." }
-            ].map((srv, idx) => (
+            {siteContent.services.map((srv, idx) => (
               <div key={idx} className="glass card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ 
@@ -684,11 +705,7 @@ export default function App() {
               <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Terapi süreci ve randevular hakkında aklınıza takılabilecek temel konular.</p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {[
-                  { q: "Seanslar ne kadar sürüyor?", a: "Standart bireysel psikoterapi seansları 45 ila 50 dakika arasında sürmektedir." },
-                  { q: "Seans sıklığı nasıl belirlenir?", a: "Genellikle başlangıçta haftada 1 seans olarak planlanır. İlerleme durumuna göre 15 günde bire geçiş yapılabilir." },
-                  { q: "Online terapi yüz yüze terapi kadar etkili midir?", a: "Yapılan bilimsel çalışmalar, online terapinin birçok danışan grubu için en az yüz yüze seanslar kadar verimli olduğunu göstermektedir." }
-                ].map((faq, idx) => (
+                {siteContent.faqs.map((faq, idx) => (
                   <div key={idx} className="glass" style={{ borderRadius: '12px', overflow: 'hidden' }}>
                     <button 
                       onClick={() => toggleFAQ(idx)}
@@ -874,13 +891,19 @@ export default function App() {
 
                 {/* Tabs */}
                 <div style={{ display: 'flex', gap: '10px', marginBottom: '24px', flexWrap: 'wrap' }}>
-                  <button onClick={() => setAdminTab('content')} className={`btn ${adminTab === 'content' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem' }}>
-                    <Settings size={16} /> Site Metinlerini Düzenle
+                  <button onClick={() => setAdminTab('content')} className={`btn ${adminTab === 'content' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem', padding: '10px 16px' }}>
+                    <Settings size={16} /> Site Metinleri
                   </button>
-                  <button onClick={() => setAdminTab('weekly')} className={`btn ${adminTab === 'weekly' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem' }}>
-                    <Radio size={16} /> Haftanın Önerilerini Düzenle
+                  <button onClick={() => setAdminTab('services')} className={`btn ${adminTab === 'services' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem', padding: '10px 16px' }}>
+                    <Activity size={16} /> Hizmetlerimiz ({siteContent.services.length})
                   </button>
-                  <button onClick={() => setAdminTab('appointments')} className={`btn ${adminTab === 'appointments' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem' }}>
+                  <button onClick={() => setAdminTab('faqs')} className={`btn ${adminTab === 'faqs' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem', padding: '10px 16px' }}>
+                    <BookOpen size={16} /> SSS ({siteContent.faqs.length})
+                  </button>
+                  <button onClick={() => setAdminTab('weekly')} className={`btn ${adminTab === 'weekly' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem', padding: '10px 16px' }}>
+                    <Radio size={16} /> Haftanın Önerileri
+                  </button>
+                  <button onClick={() => setAdminTab('appointments')} className={`btn ${adminTab === 'appointments' ? 'btn-primary' : 'btn-secondary'}`} style={{ fontSize: '0.85rem', padding: '10px 16px' }}>
                     <UserCheck size={16} /> Randevular ({appointments.length})
                   </button>
                 </div>
@@ -888,8 +911,16 @@ export default function App() {
                 {adminTab === 'content' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div className="glass" style={{ padding: '20px', borderRadius: '16px' }}>
-                      <h4 style={{ marginBottom: '12px', fontSize: '1rem', color: 'var(--accent-burgundy)' }}>Ana Sayfa Karşılama Başlıkları</h4>
+                      <h4 style={{ marginBottom: '12px', fontSize: '1rem', color: 'var(--accent-burgundy)' }}>Ana Sayfa Karşılama & Profil Kartı</h4>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Üst Etiket</label>
+                        <input 
+                          type="text" 
+                          value={siteContent.heroBadge}
+                          onChange={(e) => setSiteContent({ ...siteContent, heroBadge: e.target.value })}
+                          style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                        />
+
                         <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Ana Başlık</label>
                         <input 
                           type="text" 
@@ -905,12 +936,50 @@ export default function App() {
                           onChange={(e) => setSiteContent({ ...siteContent, heroSubtitle: e.target.value })}
                           style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                         />
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px' }}>
+                          <div>
+                            <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Profil Adı</label>
+                            <input 
+                              type="text" 
+                              value={siteContent.profileName}
+                              onChange={(e) => setSiteContent({ ...siteContent, profileName: e.target.value })}
+                              style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                            />
+                          </div>
+                          <div>
+                            <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Unvan</label>
+                            <input 
+                              type="text" 
+                              value={siteContent.profileRole}
+                              onChange={(e) => setSiteContent({ ...siteContent, profileRole: e.target.value })}
+                              style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                            />
+                          </div>
+                          <div>
+                            <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Durum Rozeti</label>
+                            <input 
+                              type="text" 
+                              value={siteContent.profileStatus}
+                              onChange={(e) => setSiteContent({ ...siteContent, profileStatus: e.target.value })}
+                              style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
 
                     <div className="glass" style={{ padding: '20px', borderRadius: '16px' }}>
-                      <h4 style={{ marginBottom: '12px', fontSize: '1rem', color: 'var(--accent-burgundy)' }}>Hakkımda & Biyografi Metinleri</h4>
+                      <h4 style={{ marginBottom: '12px', fontSize: '1rem', color: 'var(--accent-burgundy)' }}>Hakkımda, Eğitim & Sertifikalar</h4>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Hakkımda Başlığı</label>
+                        <input 
+                          type="text" 
+                          value={siteContent.aboutTitle}
+                          onChange={(e) => setSiteContent({ ...siteContent, aboutTitle: e.target.value })}
+                          style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                        />
+
                         <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Biyografi Paragraf 1</label>
                         <textarea 
                           rows="3"
@@ -926,6 +995,22 @@ export default function App() {
                           onChange={(e) => setSiteContent({ ...siteContent, aboutBio2: e.target.value })}
                           style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
                         />
+
+                        <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Eğitimler (Her satıra bir eğitim yazın)</label>
+                        <textarea 
+                          rows="3"
+                          value={siteContent.educations.join('\n')}
+                          onChange={(e) => setSiteContent({ ...siteContent, educations: e.target.value.split('\n').filter(Boolean) })}
+                          style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                        />
+
+                        <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Sertifikalar (Her satıra bir sertifika yazın)</label>
+                        <textarea 
+                          rows="3"
+                          value={siteContent.certificates.join('\n')}
+                          onChange={(e) => setSiteContent({ ...siteContent, certificates: e.target.value.split('\n').filter(Boolean) })}
+                          style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                        />
                       </div>
                     </div>
 
@@ -933,7 +1018,7 @@ export default function App() {
                       <h4 style={{ marginBottom: '12px', fontSize: '1rem', color: 'var(--accent-burgundy)' }}>İletişim Bilgileri</h4>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                         <div>
-                          <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Telefon Numarası</label>
+                          <label style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Telefon Numarası (Boş bırakılabilir)</label>
                           <input 
                             type="text" 
                             value={siteContent.phone}
@@ -961,6 +1046,136 @@ export default function App() {
                         />
                       </div>
                     </div>
+                  </div>
+                )}
+
+                {adminTab === 'services' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div className="glass" style={{ padding: '20px', borderRadius: '16px' }}>
+                      <h4 style={{ marginBottom: '12px', fontSize: '1rem', color: 'var(--accent-burgundy)' }}>Bölüm Başlığı</h4>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        <input 
+                          type="text" 
+                          value={siteContent.servicesTitle}
+                          onChange={(e) => setSiteContent({ ...siteContent, servicesTitle: e.target.value })}
+                          style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                        />
+                        <input 
+                          type="text" 
+                          value={siteContent.servicesSubtitle}
+                          onChange={(e) => setSiteContent({ ...siteContent, servicesSubtitle: e.target.value })}
+                          style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                        />
+                      </div>
+                    </div>
+
+                    {siteContent.services.map((srv, idx) => (
+                      <div key={idx} className="glass" style={{ padding: '20px', borderRadius: '16px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                          <h4 style={{ margin: 0, fontSize: '0.95rem', color: 'var(--accent-burgundy)' }}>Hizmet #{idx + 1}</h4>
+                          <button
+                            onClick={() => setSiteContent({
+                              ...siteContent,
+                              services: siteContent.services.filter((_, i) => i !== idx)
+                            })}
+                            style={{ background: 'none', border: 'none', color: '#e74c3c', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem' }}
+                          >
+                            <Trash2 size={15} /> Sil
+                          </button>
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                          <input
+                            type="text"
+                            placeholder="Hizmet Başlığı"
+                            value={srv.title}
+                            onChange={(e) => {
+                              const updated = [...siteContent.services];
+                              updated[idx] = { ...updated[idx], title: e.target.value };
+                              setSiteContent({ ...siteContent, services: updated });
+                            }}
+                            style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                          />
+                          <textarea
+                            rows="2"
+                            placeholder="Hizmet Açıklaması"
+                            value={srv.desc}
+                            onChange={(e) => {
+                              const updated = [...siteContent.services];
+                              updated[idx] = { ...updated[idx], desc: e.target.value };
+                              setSiteContent({ ...siteContent, services: updated });
+                            }}
+                            style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+
+                    <button
+                      onClick={() => setSiteContent({
+                        ...siteContent,
+                        services: [...siteContent.services, { title: "Yeni Hizmet", desc: "Hizmet açıklamasını buraya yazın." }]
+                      })}
+                      className="btn btn-secondary"
+                      style={{ alignSelf: 'flex-start', padding: '10px 18px', fontSize: '0.85rem' }}
+                    >
+                      <Plus size={16} /> Yeni Hizmet Ekle
+                    </button>
+                  </div>
+                )}
+
+                {adminTab === 'faqs' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    {siteContent.faqs.map((faq, idx) => (
+                      <div key={idx} className="glass" style={{ padding: '20px', borderRadius: '16px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                          <h4 style={{ margin: 0, fontSize: '0.95rem', color: 'var(--accent-burgundy)' }}>Soru #{idx + 1}</h4>
+                          <button
+                            onClick={() => setSiteContent({
+                              ...siteContent,
+                              faqs: siteContent.faqs.filter((_, i) => i !== idx)
+                            })}
+                            style={{ background: 'none', border: 'none', color: '#e74c3c', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem' }}
+                          >
+                            <Trash2 size={15} /> Sil
+                          </button>
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                          <input
+                            type="text"
+                            placeholder="Soru"
+                            value={faq.q}
+                            onChange={(e) => {
+                              const updated = [...siteContent.faqs];
+                              updated[idx] = { ...updated[idx], q: e.target.value };
+                              setSiteContent({ ...siteContent, faqs: updated });
+                            }}
+                            style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                          />
+                          <textarea
+                            rows="2"
+                            placeholder="Cevap"
+                            value={faq.a}
+                            onChange={(e) => {
+                              const updated = [...siteContent.faqs];
+                              updated[idx] = { ...updated[idx], a: e.target.value };
+                              setSiteContent({ ...siteContent, faqs: updated });
+                            }}
+                            style={{ padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+
+                    <button
+                      onClick={() => setSiteContent({
+                        ...siteContent,
+                        faqs: [...siteContent.faqs, { q: "Yeni Soru?", a: "Cevabınızı buraya yazın." }]
+                      })}
+                      className="btn btn-secondary"
+                      style={{ alignSelf: 'flex-start', padding: '10px 18px', fontSize: '0.85rem' }}
+                    >
+                      <Plus size={16} /> Yeni Soru Ekle
+                    </button>
                   </div>
                 )}
 
